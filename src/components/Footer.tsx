@@ -1,0 +1,167 @@
+import { useState, type FormEvent } from "react";
+
+/** Editorial letterpress dispatch band and Khothengai colophon footer. */
+export function Footer() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail("");
+  };
+
+  return (
+    <footer
+      id="contact"
+      className="border-t border-[#e3dac9]/15 bg-[#08111a] text-[#ede5d5]"
+    >
+      <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 md:py-24">
+        {/* Letterpress Dispatch Frame with subtle registration corners */}
+        <div className="relative border border-[#e3dac9]/20 bg-[#0b1620] p-8 sm:p-12 md:p-14">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-px -top-px h-3 w-3 border-l-2 border-t-2 border-[#d4453a]"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-px -top-px h-3 w-3 border-r-2 border-t-2 border-[#d4453a]"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-px -left-px h-3 w-3 border-b-2 border-l-2 border-[#d4453a]"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-px -right-px h-3 w-3 border-b-2 border-r-2 border-[#d4453a]"
+          />
+
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-14">
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-3">
+                <span className="rounded-[2px] border border-[#d4453a]/60 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.24em] text-[#d4453a]">
+                  Dispatch
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.24em] text-[#9d9689]">
+                  By Letter Only
+                </span>
+              </div>
+
+              <h2
+                className="mt-5 text-4xl font-light leading-[1.05] tracking-tight text-[#ede5d5] sm:text-5xl md:text-6xl"
+                style={{ fontFamily: "'Instrument Serif', serif" }}
+              >
+                Get new essays by email.
+              </h2>
+
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#9d9689]">
+                Occasional letters when a finished piece leaves the desk. No
+                schedule, no tracking, no noise.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6">
+              {subscribed ? (
+                <div className="rounded-[3px] border border-[#e3dac9]/40 bg-[#e3dac9] px-6 py-5 text-[#191613]">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-[#9e231b]">
+                    Dispatch Recorded
+                  </p>
+                  <p
+                    className="mt-1 text-2xl font-normal"
+                    style={{ fontFamily: "'Instrument Serif', serif" }}
+                  >
+                    You&apos;re on the list—we&apos;ll write when the next essay
+                    is ready.
+                  </p>
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleSubmit}
+                  className="flex flex-col gap-4 sm:flex-row sm:items-end"
+                >
+                  <div className="flex-1">
+                    <label
+                      htmlFor="dispatch-email"
+                      className="block text-[10px] uppercase tracking-[0.24em] text-[#9d9689]"
+                    >
+                      Reader Address
+                    </label>
+                    <input
+                      id="dispatch-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      placeholder="you@example.com"
+                      className="mt-2 w-full border-b border-[#e3dac9]/30 bg-transparent py-3 text-base text-[#ede5d5] placeholder:text-[#9d9689]/60 transition-colors focus:border-[#d4453a] focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="shrink-0 cursor-pointer rounded-[3px] border border-[#b82d23] bg-[#a6241b] px-7 py-3.5 text-[11px] uppercase tracking-[0.22em] text-[#f5efe6] transition-colors duration-300 hover:bg-[#8a1d16]"
+                  >
+                    Send Dispatch
+                  </button>
+                </form>
+              )}
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#9d9689]">
+                <span>
+                  Prefer your own mail app?{" "}
+                  <a
+                    href="mailto:hello@example.com?subject=Subscribe%20to%20Khothengai"
+                    className="text-[#ede5d5] underline decoration-[#e3dac9]/35 underline-offset-4 transition-colors hover:decoration-[#d4453a]"
+                  >
+                    Subscribe by email
+                  </a>
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[#9d9689]/70">
+                  Unsubscribe anytime
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Minimal Literary Press Colophon */}
+        <div className="mt-12 flex flex-col gap-5 border-t border-[#e3dac9]/15 pt-8 text-xs text-[#9d9689] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-baseline gap-3">
+            <a
+              href="#top"
+              className="text-2xl tracking-tight text-[#ede5d5]"
+              style={{ fontFamily: "'Instrument Serif', serif" }}
+            >
+              Khothengai
+            </a>
+            <span className="text-[10px] uppercase tracking-[0.22em] text-[#d4453a]">
+              Press
+            </span>
+          </div>
+
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap gap-7 text-[11px] uppercase tracking-[0.2em]"
+          >
+            <a href="#top" className="transition-colors hover:text-[#ede5d5]">
+              Top
+            </a>
+            <a href="#essays" className="transition-colors hover:text-[#ede5d5]">
+              Shelf
+            </a>
+            <a href="#about" className="transition-colors hover:text-[#ede5d5]">
+              Practice
+            </a>
+            <a href="#contact" className="transition-colors hover:text-[#ede5d5]">
+              Dispatch
+            </a>
+          </nav>
+
+          <span className="text-[11px] tracking-wide text-[#9d9689]/80">
+            Essays for unhurried minds.
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}
