@@ -13,17 +13,17 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="relative z-10 w-full max-w-7xl mx-auto px-8 py-6">
-      <nav className="flex flex-row items-center justify-between">
+    <header className="relative z-10 mx-auto w-full max-w-7xl px-5 py-5 sm:px-8 sm:py-6">
+      <nav className="flex flex-row items-center justify-between gap-4">
         <a
           href="#top"
-          className="text-3xl tracking-tight text-foreground"
+          className="text-[26px] leading-none tracking-tight text-foreground sm:text-3xl"
           style={{ fontFamily: "'Instrument Serif', serif" }}
         >
           Khothengai
         </a>
 
-        <ul className="hidden md:flex gap-8 text-sm">
+        <ul className="hidden gap-8 text-sm md:flex">
           {NAV_LINKS.map((link, index) => (
             <li key={link.href}>
               <a
@@ -50,7 +50,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="text-sm text-foreground md:hidden"
+          className="liquid-glass inline-flex items-center justify-center rounded-full px-4 py-1.5 text-xs font-medium tracking-wide text-foreground md:hidden"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
         >
@@ -59,19 +59,30 @@ export function Navbar() {
       </nav>
 
       {menuOpen && (
-        <ul className="liquid-glass mt-4 space-y-4 rounded-3xl p-6 text-sm md:hidden">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="block text-foreground transition-colors hover:text-muted-foreground"
-                onClick={() => setMenuOpen(false)}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="liquid-glass mt-4 rounded-3xl p-6 text-sm md:hidden">
+          <ul className="space-y-4">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="block text-foreground transition-colors hover:text-muted-foreground"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <Button
+            asChild
+            variant="glass"
+            className="mt-5 flex w-full justify-center rounded-full py-2.5 text-sm text-foreground"
+          >
+            <a href="#essays" onClick={() => setMenuOpen(false)}>
+              Begin Journey
+            </a>
+          </Button>
+        </div>
       )}
     </header>
   );

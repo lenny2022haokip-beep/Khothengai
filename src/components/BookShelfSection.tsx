@@ -259,9 +259,9 @@ export function BookShelfSection() {
       className="relative overflow-hidden border-t border-white/10 bg-[#0b1620] py-16 md:py-24"
       aria-label="Khothengai Essay Shelf"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Persistent Top Shelf Bar */}
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
           <button
             type="button"
             onClick={
@@ -271,26 +271,26 @@ export function BookShelfSection() {
             }
             className={
               stage === "detail"
-                ? "rounded-sm border border-white/60 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.2em] text-foreground transition-colors duration-500 hover:bg-white/10"
-                : "rounded-sm border border-white/15 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-500 hover:border-white/35 hover:text-foreground"
+                ? "shrink-0 rounded-sm border border-white/60 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-foreground transition-colors duration-500 hover:bg-white/10 sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.2em]"
+                : "shrink-0 rounded-sm border border-white/15 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-muted-foreground transition-colors duration-500 hover:border-white/35 hover:text-foreground sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.2em]"
             }
           >
-            {stage === "detail" ? "← Back to shelf" : "Volume I · Index"}
+            {stage === "detail" ? "← Shelf" : "Index"}
           </button>
 
           <div className="text-center">
             <p
-              className="text-lg tracking-wider text-[#d4453a] sm:text-xl"
+              className="text-base tracking-wider text-[#d4453a] sm:text-xl"
               style={{ fontFamily: "'Instrument Serif', serif" }}
             >
               KHOTHENGAI
             </p>
-            <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
+            <p className="text-[9px] uppercase tracking-[0.22em] text-muted-foreground sm:text-[10px] sm:tracking-[0.28em]">
               Essays &amp; Notebooks
             </p>
           </div>
 
-          <div className="text-right text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          <div className="shrink-0 text-right text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:text-[11px] sm:tracking-[0.2em]">
             {stage === "detail"
               ? `Issue ${activeEssay.issue}`
               : `${activeEssay.issue} / 0${len}`}
@@ -300,7 +300,7 @@ export function BookShelfSection() {
         {/* 4-Pill Topic Filter Bar */}
         {stage !== "detail" && (
           <div
-            className="mt-8 flex flex-wrap items-center justify-center gap-2"
+            className="mt-7 flex flex-wrap items-center justify-center gap-1.5 sm:mt-8 sm:gap-2"
             role="group"
             aria-label="Filter essays by topic"
           >
@@ -314,8 +314,8 @@ export function BookShelfSection() {
                   aria-pressed={isActive}
                   className={
                     isActive
-                      ? "rounded-sm border border-[#b82d23] bg-[#a6241b] px-4 py-1.5 text-[11px] uppercase tracking-[0.18em] text-[#f5efe6] shadow-[0_0_24px_rgba(166,36,27,0.35)] transition-all duration-500"
-                      : "rounded-sm border border-white/15 bg-white/[0.03] px-4 py-1.5 text-[11px] uppercase tracking-[0.18em] text-muted-foreground transition-all duration-300 hover:border-white/35 hover:text-foreground"
+                      ? "rounded-sm border border-[#b82d23] bg-[#a6241b] px-3 py-1.5 text-[10px] uppercase tracking-[0.15em] text-[#f5efe6] shadow-[0_0_24px_rgba(166,36,27,0.35)] transition-all duration-500 sm:px-4 sm:text-[11px] sm:tracking-[0.18em]"
+                      : "rounded-sm border border-white/15 bg-white/[0.03] px-3 py-1.5 text-[10px] uppercase tracking-[0.15em] text-muted-foreground transition-all duration-300 hover:border-white/35 hover:text-foreground sm:px-4 sm:text-[11px] sm:tracking-[0.18em]"
                   }
                 >
                   {topic}
@@ -562,17 +562,17 @@ export function BookShelfSection() {
                   {activeEssay.subtitle} · Khothengai Press
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
+                <div className="mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                   <button
                     type="button"
                     onClick={() => setExpandedFullText((open) => !open)}
-                    className="rounded-sm border border-[#b82d23] bg-[#a6241b]/15 px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-foreground transition-colors duration-300 hover:bg-[#a6241b]"
+                    className="inline-flex items-center justify-center rounded-sm border border-[#b82d23] bg-[#a6241b]/15 px-4 py-3 text-center text-[10px] uppercase tracking-[0.16em] text-foreground transition-colors duration-300 hover:bg-[#a6241b] sm:px-5 sm:py-2.5 sm:text-[11px] sm:tracking-[0.2em]"
                   >
                     {expandedFullText ? "Collapse essay" : "Read essay here"}
                   </button>
                   <a
                     href={`#read-${activeEssay.slug}`}
-                    className="rounded-sm border border-white/20 px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-300 hover:border-white/50 hover:text-foreground"
+                    className="inline-flex items-center justify-center rounded-sm border border-white/20 px-4 py-3 text-center text-[10px] uppercase tracking-[0.16em] text-muted-foreground transition-colors duration-300 hover:border-white/50 hover:text-foreground sm:px-5 sm:py-2.5 sm:text-[11px] sm:tracking-[0.2em]"
                   >
                     Full reader mode
                   </a>

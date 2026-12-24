@@ -44,7 +44,7 @@ export function Hero() {
     >
       <video
         ref={videoRef}
-        className="absolute inset-0 w-full h-full object-cover z-0"
+        className="absolute inset-0 z-0 h-full w-full object-cover object-center"
         src={HERO_VIDEO_URL}
         autoPlay
         loop
@@ -57,9 +57,9 @@ export function Hero() {
 
       <Navbar />
 
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center text-center px-6 pt-32 pb-40 py-[90px]">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-32 pt-10 text-center sm:px-8 sm:pb-40 sm:pt-24">
         <h1
-          className="animate-fade-rise text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-[-2.46px] max-w-7xl font-normal"
+          className="animate-fade-rise max-w-7xl text-[2.65rem] font-normal leading-[0.98] tracking-[-1.6px] sm:text-7xl sm:leading-[0.95] sm:tracking-[-2.46px] md:text-8xl"
           style={{ fontFamily: "'Instrument Serif', serif" }}
         >
           Where <em className="not-italic text-muted-foreground">ideas</em> rise{" "}
@@ -68,7 +68,7 @@ export function Hero() {
           </em>
         </h1>
 
-        <p className="animate-fade-rise-delay text-muted-foreground text-base sm:text-lg max-w-2xl mt-8 leading-relaxed">
+        <p className="animate-fade-rise-delay mt-5 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:mt-8 sm:max-w-2xl sm:text-lg">
           We&apos;re writing for deep thinkers, bold creators, and quiet
           rebels. Amid the chaos, this is a space for sharp focus and inspired
           work.
@@ -77,7 +77,7 @@ export function Hero() {
         <Button
           asChild
           variant="glass"
-          className="animate-fade-rise-delay-2 liquid-glass rounded-full px-14 py-5 text-base text-foreground mt-12 hover:scale-[1.03] cursor-pointer"
+          className="animate-fade-rise-delay-2 liquid-glass mt-8 inline-flex cursor-pointer items-center justify-center rounded-full bg-[#071624]/30 px-9 py-3.5 text-sm text-foreground hover:scale-[1.03] sm:mt-12 sm:bg-transparent sm:px-14 sm:py-5 sm:text-base"
         >
           <a href="#essays">Begin Journey</a>
         </Button>

@@ -66,11 +66,11 @@ export function AboutSection() {
       id="about"
       className="border-t border-[#e3dac9]/15 bg-[#0b1620] py-20 md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Broadsheet Chapter Rule */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e3dac9]/15 pb-5 text-[10px] uppercase tracking-[0.26em] text-[#9d9689]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e3dac9]/15 pb-5 text-[10px] uppercase tracking-[0.24em] text-[#9d9689] sm:tracking-[0.26em]">
           <span>Chapter II · The Practice</span>
-          <span className="text-[#d4453a]">Khothengai Press</span>
+          <span className="hidden text-[#d4453a] sm:inline">Khothengai Press</span>
           <span>Unhurried Cadence</span>
         </div>
 
@@ -199,13 +199,13 @@ export function AboutSection() {
                   {active.description}
                 </p>
 
-                <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-[#191613]/15 pt-5">
+                <div className="mt-9 flex flex-col items-stretch gap-4 border-t border-[#191613]/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
                   <span className="text-[11px] uppercase tracking-[0.18em] text-[#191613]/60">
                     Companion: {active.essayTitle}
                   </span>
                   <a
                     href={active.href}
-                    className="inline-flex items-center gap-2 rounded-[3px] border border-[#9e231b] bg-[#9e231b] px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-[#f4ece0] transition-colors duration-300 hover:bg-[#7d1a14]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[3px] border border-[#9e231b] bg-[#9e231b] px-4 py-2.5 text-[11px] uppercase tracking-[0.18em] text-[#f4ece0] transition-colors duration-300 hover:bg-[#7d1a14] sm:w-auto sm:py-2"
                   >
                     <span>Open essay</span>
                     <span aria-hidden="true">→</span>

@@ -17,9 +17,9 @@ export function Footer() {
       id="contact"
       className="border-t border-[#e3dac9]/15 bg-[#08111a] text-[#ede5d5]"
     >
-      <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 md:py-24">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24">
         {/* Letterpress Dispatch Frame with subtle registration corners */}
-        <div className="relative border border-[#e3dac9]/20 bg-[#0b1620] p-8 sm:p-12 md:p-14">
+        <div className="relative border border-[#e3dac9]/20 bg-[#0b1620] p-6 sm:p-12 md:p-14">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -left-px -top-px h-3 w-3 border-l-2 border-t-2 border-[#d4453a]"
@@ -99,7 +99,7 @@ export function Footer() {
                   </div>
                   <button
                     type="submit"
-                    className="shrink-0 cursor-pointer rounded-[3px] border border-[#b82d23] bg-[#a6241b] px-7 py-3.5 text-[11px] uppercase tracking-[0.22em] text-[#f5efe6] transition-colors duration-300 hover:bg-[#8a1d16]"
+                    className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-[#b82d23] bg-[#a6241b] px-7 py-3.5 text-[11px] uppercase tracking-[0.22em] text-[#f5efe6] transition-colors duration-300 hover:bg-[#8a1d16] sm:w-auto"
                   >
                     Send Dispatch
                   </button>
