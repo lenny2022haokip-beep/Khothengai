@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { KhothengaiMark } from "@/components/KhothengaiLogo";
 
 /** Editorial letterpress dispatch band and Khothengai colophon footer. */
 export function Footer() {
@@ -121,15 +122,17 @@ export function Footer() {
 
         {/* Minimal Literary Press Colophon */}
         <div className="mt-12 flex flex-col gap-5 border-t border-[#e3dac9]/15 pt-8 text-xs text-[#9d9689] sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-baseline gap-3">
+          <div className="flex items-center gap-2.5">
             <a
               href="#top"
-              className="text-2xl tracking-tight text-[#ede5d5]"
-              style={{ fontFamily: "'Instrument Serif', serif" }}
+              className="group inline-flex items-center gap-2.5 text-[#ede5d5] transition-opacity hover:opacity-90"
             >
-              Khothengai
+              <KhothengaiMark className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+              <span className="font-brand text-2xl font-semibold leading-none tracking-[0.02em]">
+                Khothengai
+              </span>
             </a>
-            <span className="text-[10px] uppercase tracking-[0.22em] text-[#d4453a]">
+            <span className="text-[10px] uppercase tracking-[0.22em] text-[#e05a4f]">
               Press
             </span>
           </div>

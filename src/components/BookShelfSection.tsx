@@ -9,6 +9,7 @@ import {
 } from "react";
 import { ESSAYS, type BookTheme, type Essay } from "@/data/essays";
 import { BookArtwork } from "@/components/BookArtwork";
+import { KhothengaiMark } from "@/components/KhothengaiLogo";
 
 const TOPICS = ["All", ...Array.from(new Set(ESSAYS.map((essay) => essay.topic)))];
 
@@ -302,10 +303,13 @@ export function BookShelfSection() {
           </button>
 
           <div className="text-center">
-            <p className="font-display text-base tracking-wider text-[#e05a4f] sm:text-xl">
-              KHOTHENGAI
-            </p>
-            <p className="text-[9px] uppercase tracking-[0.22em] text-muted-foreground sm:text-[10px] sm:tracking-[0.28em]">
+            <div className="inline-flex items-center justify-center gap-2">
+              <KhothengaiMark className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" />
+              <p className="font-brand text-base font-semibold tracking-[0.14em] text-[#e05a4f] sm:text-xl">
+                KHOTHENGAI
+              </p>
+            </div>
+            <p className="mt-0.5 text-[9px] uppercase tracking-[0.22em] text-muted-foreground sm:text-[10px] sm:tracking-[0.28em]">
               Essays &amp; Notebooks
             </p>
           </div>

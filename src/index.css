@@ -13,7 +13,8 @@
   --accent: 0 0% 10%;
   --border: 0 0% 18%;
   --input: 0 0% 18%;
-  --font-display: "Instrument Serif", serif;
+  --font-brand: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Inter", sans-serif;
 }
 

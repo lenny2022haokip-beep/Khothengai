@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { KhothengaiMark } from "@/components/KhothengaiLogo";
 
 const NAV_LINKS = [
   { id: "top", label: "Home", href: "#top" },
@@ -35,9 +36,12 @@ export function Navbar({ activeSection = "top" }: NavbarProps) {
       >
         <a
           href="#top"
-          className="justify-self-start font-display text-[26px] leading-none tracking-tight text-foreground sm:text-3xl"
+          className="group inline-flex items-center gap-2.5 justify-self-start text-foreground transition-opacity hover:opacity-90"
         >
-          Khothengai
+          <KhothengaiMark className="h-7 w-7 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-8 sm:w-8" />
+          <span className="font-brand text-[25px] font-semibold leading-none tracking-[0.02em] sm:text-[29px]">
+            Khothengai
+          </span>
         </a>
 
         <ul className="hidden gap-8 text-sm md:flex md:justify-self-center">

@@ -70,17 +70,14 @@ export function AboutSection() {
         {/* Broadsheet Chapter Rule */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e3dac9]/15 pb-5 text-[10px] uppercase tracking-[0.24em] text-[#9d9689] sm:tracking-[0.26em]">
           <span>Chapter II · The Practice</span>
-          <span className="hidden text-[#d4453a] sm:inline">Khothengai Press</span>
+          <span className="hidden text-[#e05a4f] sm:inline">Khothengai Press</span>
           <span>Unhurried Cadence</span>
         </div>
 
         <div className="mt-12 grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Manifesto + Interactive Marginalia Index */}
           <div className="lg:col-span-6">
-            <h2
-              className="text-balance text-4xl font-light leading-[1.06] tracking-tight text-[#ede5d5] sm:text-5xl md:text-6xl"
-              style={{ fontFamily: "'Instrument Serif', serif" }}
-            >
+            <h2 className="text-balance font-display text-4xl font-light leading-[1.06] tracking-tight text-[#ede5d5] sm:text-5xl md:text-6xl">
               Khothengai is a quiet place for long writing.{" "}
               <em className="italic text-[#9d9689]">
                 New pieces arrive when they are ready.

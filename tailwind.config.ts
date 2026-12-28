@@ -6,6 +6,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
+        brand: ["var(--font-brand)"],
         display: ["var(--font-display)"],
         sans: ["var(--font-body)"],
       },
