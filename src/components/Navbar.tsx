@@ -1,57 +1,77 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#top" },
-  { label: "Essays", href: "#essays" },
-  { label: "About", href: "#about" },
-  { label: "Reach Us", href: "#contact" },
+  { id: "top", label: "Home", href: "#top" },
+  { id: "essays", label: "Essays", href: "#essays" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "contact", label: "Reach Us", href: "#contact" },
 ] as const;
 
+type NavSectionId = (typeof NAV_LINKS)[number]["id"];
+
+interface NavbarProps {
+  activeSection?: NavSectionId;
+}
+
 /** Glassmorphic top navigation bar matching the Khothengai editorial context. */
-export function Navbar() {
+export function Navbar({ activeSection = "top" }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   return (
-    <header className="relative z-10 mx-auto w-full max-w-7xl px-5 py-5 sm:px-8 sm:py-6">
-      <nav className="flex flex-row items-center justify-between gap-4">
+    <header className="relative z-30 mx-auto w-full max-w-7xl px-5 py-5 sm:px-8 sm:py-6">
+      <nav
+        aria-label="Primary navigation"
+        className="flex flex-row items-center justify-between gap-4 md:grid md:grid-cols-[1fr_auto_1fr]"
+      >
         <a
           href="#top"
-          className="text-[26px] leading-none tracking-tight text-foreground sm:text-3xl"
-          style={{ fontFamily: "'Instrument Serif', serif" }}
+          className="justify-self-start font-display text-[26px] leading-none tracking-tight text-foreground sm:text-3xl"
         >
           Khothengai
         </a>
 
-        <ul className="hidden gap-8 text-sm md:flex">
-          {NAV_LINKS.map((link, index) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className={
-                  index === 0
-                    ? "text-foreground transition-colors hover:text-foreground"
-                    : "text-muted-foreground transition-colors hover:text-foreground"
-                }
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+        <ul className="hidden gap-8 text-sm md:flex md:justify-self-center">
+          {NAV_LINKS.map((link) => {
+            const isActive = link.id === activeSection;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={
+                    isActive
+                      ? "text-foreground transition-colors hover:text-foreground"
+                      : "text-[#c4bfb4] transition-colors hover:text-foreground"
+                  }
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
-        <Button
-          asChild
-          variant="glass"
-          className="hidden md:inline-flex liquid-glass rounded-full px-6 py-2.5 text-sm text-foreground hover:scale-[1.03]"
-        >
-          <a href="#essays">Begin Journey</a>
-        </Button>
+        <div className="hidden justify-self-end md:block">
+          <Button asChild variant="glass" className="bg-[#071624]/35 px-6 py-2.5 text-sm">
+            <a href="#essays">Begin Journey</a>
+          </Button>
+        </div>
 
         <button
           type="button"
-          className="liquid-glass inline-flex items-center justify-center rounded-full px-4 py-1.5 text-xs font-medium tracking-wide text-foreground md:hidden"
+          className="liquid-glass inline-flex items-center justify-center rounded-full bg-[#071624]/45 px-4 py-1.5 text-xs font-medium tracking-wide text-foreground md:hidden"
           aria-expanded={menuOpen}
+          aria-controls="mobile-nav-drawer"
           onClick={() => setMenuOpen((open) => !open)}
         >
           {menuOpen ? "Close" : "Menu"}
@@ -59,29 +79,42 @@ export function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div className="liquid-glass mt-4 rounded-3xl p-6 text-sm md:hidden">
-          <ul className="space-y-4">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="block text-foreground transition-colors hover:text-muted-foreground"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <Button
-            asChild
-            variant="glass"
-            className="mt-5 flex w-full justify-center rounded-full py-2.5 text-sm text-foreground"
+        <div className="absolute inset-x-5 top-full z-40 mt-1 sm:inset-x-8 md:hidden">
+          <div
+            id="mobile-nav-drawer"
+            className="liquid-glass rounded-3xl bg-[#0b1620]/90 p-6 text-sm shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl"
           >
-            <a href="#essays" onClick={() => setMenuOpen(false)}>
-              Begin Journey
-            </a>
-          </Button>
+            <ul className="space-y-4">
+              {NAV_LINKS.map((link) => {
+                const isActive = link.id === activeSection;
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      aria-current={isActive ? "page" : undefined}
+                      className={
+                        isActive
+                          ? "block font-medium text-foreground transition-colors hover:text-muted-foreground"
+                          : "block text-[#c4bfb4] transition-colors hover:text-foreground"
+                      }
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <Button
+              asChild
+              variant="glass"
+              className="mt-5 flex w-full justify-center py-2.5 text-sm"
+            >
+              <a href="#essays" onClick={() => setMenuOpen(false)}>
+                Begin Journey
+              </a>
+            </Button>
+          </div>
         </div>
       )}
     </header>

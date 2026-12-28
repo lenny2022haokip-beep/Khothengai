@@ -20,9 +20,15 @@ export function App() {
 
   useEffect(() => {
     if (activeEssay) {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-    } else if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView();
+      document.title = `${activeEssay.title} — Khothengai`;
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      document.title = "Khothengai: essays for unhurried minds";
+      if (hash === "#top" || !hash) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        document.getElementById(hash.slice(1))?.scrollIntoView();
+      }
     }
   }, [hash, activeEssay]);
 

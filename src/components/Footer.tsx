@@ -40,7 +40,7 @@ export function Footer() {
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-14">
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-3">
-                <span className="rounded-[2px] border border-[#d4453a]/60 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.24em] text-[#d4453a]">
+                <span className="rounded-[2px] border border-[#e05a4f]/65 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.24em] text-[#e05a4f]">
                   Dispatch
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.24em] text-[#9d9689]">
@@ -48,10 +48,7 @@ export function Footer() {
                 </span>
               </div>
 
-              <h2
-                className="mt-5 text-4xl font-light leading-[1.05] tracking-tight text-[#ede5d5] sm:text-5xl md:text-6xl"
-                style={{ fontFamily: "'Instrument Serif', serif" }}
-              >
+              <h2 className="mt-5 font-display text-4xl font-light leading-[1.05] tracking-tight text-[#ede5d5] sm:text-5xl md:text-6xl">
                 Get new essays by email.
               </h2>
 
@@ -64,13 +61,19 @@ export function Footer() {
             <div className="lg:col-span-6">
               {subscribed ? (
                 <div className="rounded-[3px] border border-[#e3dac9]/40 bg-[#e3dac9] px-6 py-5 text-[#191613]">
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-[#9e231b]">
-                    Dispatch Recorded
-                  </p>
-                  <p
-                    className="mt-1 text-2xl font-normal"
-                    style={{ fontFamily: "'Instrument Serif', serif" }}
-                  >
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-[#9e231b]">
+                      Dispatch Recorded (Preview)
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setSubscribed(false)}
+                      className="text-[10px] uppercase tracking-[0.18em] text-[#191613]/70 underline underline-offset-4 transition-colors hover:text-[#9e231b]"
+                    >
+                      Change
+                    </button>
+                  </div>
+                  <p className="mt-1 font-display text-2xl font-normal">
                     You&apos;re on the list—we&apos;ll write when the next essay
                     is ready.
                   </p>
@@ -94,7 +97,7 @@ export function Footer() {
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
                       placeholder="you@example.com"
-                      className="mt-2 w-full border-b border-[#e3dac9]/30 bg-transparent py-3 text-base text-[#ede5d5] placeholder:text-[#9d9689]/60 transition-colors focus:border-[#d4453a] focus:outline-none"
+                      className="mt-2 w-full border-b border-[#e3dac9]/30 bg-transparent py-3 text-base text-[#ede5d5] placeholder:text-[#9d9689]/60 transition-colors focus:border-[#e05a4f] focus:outline-none"
                     />
                   </div>
                   <button
@@ -107,16 +110,8 @@ export function Footer() {
               )}
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#9d9689]">
-                <span>
-                  Prefer your own mail app?{" "}
-                  <a
-                    href="mailto:hello@example.com?subject=Subscribe%20to%20Khothengai"
-                    className="text-[#ede5d5] underline decoration-[#e3dac9]/35 underline-offset-4 transition-colors hover:decoration-[#d4453a]"
-                  >
-                    Subscribe by email
-                  </a>
-                </span>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#9d9689]/70">
+                <span>Local preview · no emails are stored yet.</span>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[#9d9689]/75">
                   Unsubscribe anytime
                 </span>
               </div>

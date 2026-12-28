@@ -40,7 +40,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] flex-col overflow-hidden"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-gradient-to-b from-[#071624] via-[#0b1f30] to-[#0b1620]"
     >
       <video
         ref={videoRef}
@@ -55,20 +55,21 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <Navbar />
+      {/* Soft atmospheric scrim keeps headline, subtitle, and CTA legible over bright video frames */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#071624]/55 via-[#071624]/35 to-[#0b1620]/85"
+      />
+
+      <Navbar activeSection="top" />
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-32 pt-10 text-center sm:px-8 sm:pb-40 sm:pt-24">
-        <h1
-          className="animate-fade-rise max-w-7xl text-[2.65rem] font-normal leading-[0.98] tracking-[-1.6px] sm:text-7xl sm:leading-[0.95] sm:tracking-[-2.46px] md:text-8xl"
-          style={{ fontFamily: "'Instrument Serif', serif" }}
-        >
-          Where <em className="not-italic text-muted-foreground">ideas</em> rise{" "}
-          <em className="not-italic text-muted-foreground">
-            through the silence.
-          </em>
+        <h1 className="animate-fade-rise max-w-7xl font-display text-[2.65rem] font-normal leading-[0.98] tracking-[-1.6px] sm:text-7xl sm:leading-[0.95] sm:tracking-[-2.46px] md:text-8xl">
+          Where <span className="text-[#c8c3b8]">ideas</span> rise{" "}
+          <span className="text-[#c8c3b8]">through the silence.</span>
         </h1>
 
-        <p className="animate-fade-rise-delay mt-5 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:mt-8 sm:max-w-2xl sm:text-lg">
+        <p className="animate-fade-rise-delay mt-5 max-w-md text-[15px] leading-relaxed text-[#d7d2c8] sm:mt-8 sm:max-w-2xl sm:text-lg">
           We&apos;re writing for deep thinkers, bold creators, and quiet
           rebels. Amid the chaos, this is a space for sharp focus and inspired
           work.
@@ -77,7 +78,7 @@ export function Hero() {
         <Button
           asChild
           variant="glass"
-          className="animate-fade-rise-delay-2 liquid-glass mt-8 inline-flex cursor-pointer items-center justify-center rounded-full bg-[#071624]/30 px-9 py-3.5 text-sm text-foreground hover:scale-[1.03] sm:mt-12 sm:bg-transparent sm:px-14 sm:py-5 sm:text-base"
+          className="animate-fade-rise-delay-2 mt-8 bg-[#071624]/55 px-9 py-3.5 text-sm shadow-[0_12px_32px_rgba(0,0,0,0.35)] sm:mt-12 sm:bg-[#071624]/45 sm:px-14 sm:py-5 sm:text-base"
         >
           <a href="#essays">Begin Journey</a>
         </Button>

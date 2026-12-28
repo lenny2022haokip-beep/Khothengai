@@ -30,7 +30,7 @@ export function EssayReader({ essay }: EssayReaderProps) {
         className="fixed inset-x-0 top-0 z-30 h-0.5 origin-left bg-[#d4453a]"
         style={{ transform: `scaleX(${progress})` }}
       />
-      <Navbar />
+      <Navbar activeSection="essays" />
       <article key={essay.slug} className="mx-auto max-w-2xl px-6 py-16 md:py-24">
         <a
           href="#essays"
@@ -41,25 +41,19 @@ export function EssayReader({ essay }: EssayReaderProps) {
         </a>
 
         <div className="animate-fade-rise mt-10">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#d4453a]">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-[#e05a4f]">
             Issue {essay.issue} · {essay.topic} · {essay.minutes} min read
           </p>
-          <h1
-            className="mt-4 text-balance font-display text-5xl font-normal leading-none text-[#ede5d5] md:text-7xl"
-            style={{ fontFamily: "'Instrument Serif', serif" }}
-          >
+          <h1 className="mt-4 text-balance font-display text-5xl font-normal leading-none text-[#ede5d5] md:text-7xl">
             {essay.title}
           </h1>
         </div>
 
-        <p className="animate-fade-rise-delay mt-6 text-base leading-relaxed text-[#9d9689] sm:text-lg">
+        <p className="animate-fade-rise-delay mt-6 text-base leading-relaxed text-[#b8b1a4] sm:text-lg">
           {essay.summary}
         </p>
 
-        <div
-          className="animate-fade-rise-delay-2 mt-12 space-y-8 border-t border-[#e3dac9]/15 pt-10 font-display text-2xl font-normal leading-relaxed text-[#ede5d5]/95 md:text-3xl md:leading-relaxed"
-          style={{ fontFamily: "'Instrument Serif', serif" }}
-        >
+        <div className="animate-fade-rise-delay-2 mt-12 space-y-8 border-t border-[#e3dac9]/15 pt-10 font-display text-2xl font-normal leading-relaxed text-[#ede5d5]/95 md:text-3xl md:leading-relaxed">
           {essay.body.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -72,10 +66,7 @@ export function EssayReader({ essay }: EssayReaderProps) {
           <span className="text-[10px] uppercase tracking-[0.22em] text-[#9e231b]">
             Read next · Issue {nextEssay.issue}
           </span>
-          <span
-            className="mt-3 flex items-center justify-between gap-4 font-display text-3xl text-[#191613]"
-            style={{ fontFamily: "'Instrument Serif', serif" }}
-          >
+          <span className="mt-3 flex items-center justify-between gap-4 font-display text-3xl text-[#191613]">
             <span>{nextEssay.title}</span>
             <span
               aria-hidden="true"

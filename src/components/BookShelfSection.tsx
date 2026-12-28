@@ -57,7 +57,9 @@ export function BookShelfSection() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [stage, setStage] = useState<ShelfStage>("shelf");
   const [expandedFullText, setExpandedFullText] = useState<boolean>(false);
+  const [indexOpen, setIndexOpen] = useState<boolean>(false);
 
+  const stageRef = useRef<ShelfStage>(stage);
   const timerRef = useRef<number | null>(null);
   const hoverTimerRef = useRef<number | null>(null);
   const wheelLockUntilRef = useRef<number>(0);
@@ -69,12 +71,15 @@ export function BookShelfSection() {
   const switchAnchorPosRef = useRef<{ x: number; y: number } | null>(null);
   const pointerMovedSinceSwitchRef = useRef<boolean>(true);
 
+  stageRef.current = stage;
+
   const filteredEssays = ESSAYS.filter(
     (essay) => selectedTopic === "All" || essay.topic === selectedTopic
   );
   const len = filteredEssays.length;
   const safeIndex = Math.min(activeIndex, Math.max(0, len - 1));
   const activeEssay: Essay = filteredEssays[safeIndex] ?? ESSAYS[0];
+  const shelfCounter = `${String(safeIndex + 1).padStart(2, "0")} / ${String(len).padStart(2, "0")}`;
 
   // 3 contiguous copies so the active book always has flanking spines on both sides.
   const trackItems = [0, 1, 2].flatMap((copy) =>
@@ -99,6 +104,20 @@ export function BookShelfSection() {
     };
   }, []);
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        if (indexOpen) {
+          setIndexOpen(false);
+        } else if (stageRef.current === "detail") {
+          handleBackToShelf();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [indexOpen]);
+
   const clearHoverTimer = () => {
     if (hoverTimerRef.current !== null) {
       window.clearTimeout(hoverTimerRef.current);
@@ -122,6 +141,7 @@ export function BookShelfSection() {
     setActiveIndex(0);
     setStage("shelf");
     setExpandedFullText(false);
+    setIndexOpen(false);
     pointerMovedSinceSwitchRef.current = true;
     glideLockUntilRef.current = 0;
   };
@@ -149,6 +169,7 @@ export function BookShelfSection() {
 
     clearHoverTimer();
     hoverTimerRef.current = window.setTimeout(() => {
+      if (stageRef.current !== "shelf") return;
       lastPointerPosRef.current = { x: clientX, y: clientY };
       selectEssayIndex(essayIndex);
     }, 150);
@@ -264,25 +285,24 @@ export function BookShelfSection() {
         <div className="flex items-center justify-between gap-2 sm:gap-4">
           <button
             type="button"
+            aria-expanded={stage !== "detail" ? indexOpen : undefined}
+            aria-controls={stage !== "detail" ? "shelf-index-panel" : undefined}
             onClick={
               stage === "detail"
                 ? handleBackToShelf
-                : () => selectEssayIndex(0)
+                : () => setIndexOpen((open) => !open)
             }
             className={
-              stage === "detail"
-                ? "shrink-0 rounded-sm border border-white/60 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-foreground transition-colors duration-500 hover:bg-white/10 sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.2em]"
-                : "shrink-0 rounded-sm border border-white/15 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-muted-foreground transition-colors duration-500 hover:border-white/35 hover:text-foreground sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.2em]"
+              stage === "detail" || indexOpen
+                ? "shrink-0 rounded-sm border border-white/60 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-foreground transition-colors duration-300 hover:bg-white/10 sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.2em]"
+                : "shrink-0 rounded-sm border border-white/15 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-muted-foreground transition-colors duration-300 hover:border-white/35 hover:text-foreground sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.2em]"
             }
           >
-            {stage === "detail" ? "← Shelf" : "Index"}
+            {stage === "detail" ? "← Shelf" : indexOpen ? "Close Index" : "Index"}
           </button>
 
           <div className="text-center">
-            <p
-              className="text-base tracking-wider text-[#d4453a] sm:text-xl"
-              style={{ fontFamily: "'Instrument Serif', serif" }}
-            >
+            <p className="font-display text-base tracking-wider text-[#e05a4f] sm:text-xl">
               KHOTHENGAI
             </p>
             <p className="text-[9px] uppercase tracking-[0.22em] text-muted-foreground sm:text-[10px] sm:tracking-[0.28em]">
@@ -291,11 +311,55 @@ export function BookShelfSection() {
           </div>
 
           <div className="shrink-0 text-right text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:text-[11px] sm:tracking-[0.2em]">
-            {stage === "detail"
-              ? `Issue ${activeEssay.issue}`
-              : `${activeEssay.issue} / 0${len}`}
+            {stage === "detail" ? `Issue ${activeEssay.issue}` : shelfCounter}
           </div>
         </div>
+
+        {/* Toggleable Editorial Index Panel */}
+        {stage !== "detail" && indexOpen && (
+          <div
+            id="shelf-index-panel"
+            className="animate-fade-rise mt-6 rounded-[4px] border border-[#e3dac9]/20 bg-[#08111a]/95 p-5 sm:p-6"
+          >
+            <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2 text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+              <span>{selectedTopic === "All" ? "All Issues" : `${selectedTopic} Issues`}</span>
+              <span>{len} total</span>
+            </div>
+            <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredEssays.map((essay, idx) => {
+                const isCurrent = idx === safeIndex;
+                return (
+                  <li key={essay.slug}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        selectEssayIndex(idx);
+                        setIndexOpen(false);
+                      }}
+                      className={`flex w-full items-baseline justify-between gap-3 rounded-[3px] px-3 py-2 text-left text-sm transition-colors ${
+                        isCurrent
+                          ? "bg-[#a6241b]/25 text-foreground"
+                          : "text-[#c8c2b7] hover:bg-white/[0.06] hover:text-foreground"
+                      }`}
+                    >
+                      <span className="flex min-w-0 items-baseline gap-2.5">
+                        <span className="shrink-0 text-[10px] tracking-[0.2em] text-[#e05a4f]">
+                          {essay.issue}
+                        </span>
+                        <span className="truncate font-display text-lg">
+                          {essay.title}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                        {essay.minutes}m
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
 
         {/* 4-Pill Topic Filter Bar */}
         {stage !== "detail" && (
@@ -339,8 +403,18 @@ export function BookShelfSection() {
               onPointerCancel={handlePointerUp}
               onMouseLeave={clearHoverTimer}
               onWheel={handleWheel}
+              onKeyDown={(event) => {
+                if (stage !== "shelf") return;
+                if (event.key === "ArrowRight") {
+                  event.preventDefault();
+                  handleStep(1);
+                } else if (event.key === "ArrowLeft") {
+                  event.preventDefault();
+                  handleStep(-1);
+                }
+              }}
             >
-              {trackItems.map(({ essayIndex, essay, slotIdx, key }) => {
+              {trackItems.map(({ copy, essayIndex, essay, slotIdx, key }) => {
                 const palette = THEME_STYLES[essay.theme];
                 const offset = slotIdx - activeSlot;
                 const isCenter = offset === 0;
@@ -359,6 +433,7 @@ export function BookShelfSection() {
                 }
 
                 const isBeyondViewport = Math.abs(offset) > 8;
+                const isFocusable = !isBeyondViewport && copy === 1;
                 const opacityClass = isBeyondViewport
                   ? "opacity-0 pointer-events-none"
                   : isClosing && !isCenter
@@ -374,6 +449,8 @@ export function BookShelfSection() {
                   <button
                     key={key}
                     type="button"
+                    tabIndex={isFocusable ? 0 : -1}
+                    aria-hidden={isFocusable ? undefined : true}
                     style={slotStyle}
                     onPointerEnter={(event) => {
                       if (!isCenter && !isBeyondViewport) {
@@ -462,16 +539,11 @@ export function BookShelfSection() {
 
                           <span className="relative z-10 block text-center">
                             <span
-                              className={`block text-[9px] uppercase tracking-[0.22em] ${palette.muted}`}
+                              className={`block whitespace-nowrap text-[8.5px] uppercase tracking-[0.16em] sm:text-[9px] sm:tracking-[0.2em] ${palette.muted}`}
                             >
                               Khothengai · {essay.topic}
                             </span>
-                            <span
-                              className="mt-2 block text-2xl font-normal leading-[1.05] tracking-tight sm:text-[26px]"
-                              style={{
-                                fontFamily: "'Instrument Serif', serif",
-                              }}
-                            >
+                            <span className="mt-2 block font-display text-2xl font-normal leading-[1.05] tracking-tight sm:text-[26px]">
                               {essay.title}
                             </span>
                           </span>
@@ -503,22 +575,25 @@ export function BookShelfSection() {
             {/* Active Book Caption (steady rendering with no key-remount flash) */}
             <div className="mt-4 flex items-center justify-center border-t border-white/10 pt-6">
               <div className="text-center">
-                <h3
-                  className="text-2xl font-normal tracking-tight text-[#ede6d8] transition-opacity duration-300 sm:text-3xl"
-                  style={{ fontFamily: "'Instrument Serif', serif" }}
-                >
+                <h3 className="font-display text-2xl font-normal tracking-tight text-[#ede6d8] transition-opacity duration-300 sm:text-3xl">
                   {activeEssay.title}
                 </h3>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-[#d4453a]">
+                <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-[#e05a4f]">
                   {activeEssay.topic} · {activeEssay.minutes} min read
                 </p>
-                <button
-                  type="button"
-                  onClick={handleOpenDetail}
-                  className="mt-2 text-xs text-muted-foreground underline decoration-white/25 underline-offset-4 transition-colors hover:text-foreground"
-                >
-                  Hover or swipe books · Click cover to open
-                </button>
+                <div className="mt-3 flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-4">
+                  <p className="text-xs text-muted-foreground">
+                    Hover, swipe, or use arrow keys to browse
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleOpenDetail}
+                    className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-foreground transition-colors hover:border-white/50 hover:bg-white/5"
+                  >
+                    <span>Open essay</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -528,15 +603,12 @@ export function BookShelfSection() {
         {stage === "detail" && (
           <div className="mt-10 grid min-h-[440px] items-center gap-10 py-6 md:grid-cols-[1fr_auto_1fr] md:gap-8">
             <div className="max-w-lg">
-              <p className="animate-shelf-body-reveal text-[11px] uppercase tracking-[0.24em] text-[#d4453a]">
+              <p className="animate-shelf-body-reveal text-[11px] uppercase tracking-[0.24em] text-[#e05a4f]">
                 Issue {activeEssay.issue} · {activeEssay.topic} ·{" "}
                 {activeEssay.minutes} min read
               </p>
 
-              <h3
-                className="animate-shelf-title-reveal mt-3 text-balance text-5xl font-normal leading-[0.98] tracking-tight text-foreground sm:text-6xl"
-                style={{ fontFamily: "'Instrument Serif', serif" }}
-              >
+              <h3 className="animate-shelf-title-reveal mt-3 text-balance font-display text-5xl font-normal leading-[0.98] tracking-tight text-foreground sm:text-6xl">
                 {activeEssay.title}
               </h3>
 
@@ -548,10 +620,7 @@ export function BookShelfSection() {
                 </p>
 
                 {expandedFullText && (
-                  <div
-                    className="mt-6 space-y-4 border-l border-white/15 pl-5 text-xl leading-relaxed text-foreground/90"
-                    style={{ fontFamily: "'Instrument Serif', serif" }}
-                  >
+                  <div className="mt-6 space-y-4 border-l border-white/15 pl-5 font-display text-xl leading-relaxed text-foreground/90">
                     {activeEssay.body.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
@@ -559,7 +628,7 @@ export function BookShelfSection() {
                 )}
 
                 <p className="mt-5 text-xs tracking-wide text-muted-foreground">
-                  {activeEssay.subtitle} · Khothengai Press
+                  Issue {activeEssay.issue} · Khothengai Press
                 </p>
 
                 <div className="mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
@@ -584,11 +653,11 @@ export function BookShelfSection() {
               <button
                 type="button"
                 onClick={handleBackToShelf}
-                title="Return to shelf"
+                title="Return to shelf (Esc)"
                 aria-label="Return to essay shelf"
-                className="animate-shelf-dot-pop flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-all duration-500 hover:scale-110 hover:border-white/65"
+                className="animate-shelf-dot-pop flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-sm text-foreground/80 transition-all duration-300 hover:scale-110 hover:border-white/65 hover:text-foreground"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-foreground" />
+                <span aria-hidden="true">×</span>
               </button>
             </div>
 
@@ -603,14 +672,11 @@ export function BookShelfSection() {
 
                     <div className="relative z-10 text-center">
                       <p
-                        className={`text-[10px] uppercase tracking-[0.24em] ${palette.muted}`}
+                        className={`whitespace-nowrap text-[9.5px] uppercase tracking-[0.2em] sm:text-[10px] sm:tracking-[0.22em] ${palette.muted}`}
                       >
                         Khothengai · {activeEssay.topic}
                       </p>
-                      <h4
-                        className="mt-3 text-3xl font-normal leading-[1.03] tracking-tight sm:text-4xl"
-                        style={{ fontFamily: "'Instrument Serif', serif" }}
-                      >
+                      <h4 className="mt-3 font-display text-3xl font-normal leading-[1.03] tracking-tight sm:text-4xl">
                         {activeEssay.title}
                       </h4>
                     </div>
@@ -623,7 +689,7 @@ export function BookShelfSection() {
                       <span
                         className={`rounded-[2px] border px-2.5 py-0.5 text-[10px] uppercase tracking-[0.2em] ${palette.badge}`}
                       >
-                        Edition {activeEssay.issue}
+                        Essay {activeEssay.issue}
                       </span>
                       <span
                         className={`text-[10px] uppercase tracking-[0.18em] ${palette.muted}`}

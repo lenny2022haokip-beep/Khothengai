@@ -101,6 +101,7 @@ export function AboutSection() {
                   <button
                     key={item.number}
                     type="button"
+                    aria-pressed={isSelected}
                     onMouseEnter={() => setActiveIdx(idx)}
                     onClick={() => setActiveIdx(idx)}
                     className={`group flex w-full items-baseline justify-between gap-4 border-b border-[#e3dac9]/15 py-5 text-left transition-colors duration-300 ${
@@ -110,16 +111,13 @@ export function AboutSection() {
                     <div className="flex items-baseline gap-5">
                       <span
                         className={`text-xs tracking-[0.22em] transition-colors duration-300 ${
-                          isSelected ? "text-[#d4453a]" : "text-[#9d9689]/70"
+                          isSelected ? "text-[#e05a4f]" : "text-[#9d9689]/70"
                         }`}
                       >
                         {item.number}
                       </span>
                       <div>
-                        <span
-                          className="block text-2xl font-normal tracking-tight sm:text-3xl"
-                          style={{ fontFamily: "'Instrument Serif', serif" }}
-                        >
+                        <span className="block font-display text-2xl font-normal tracking-tight sm:text-3xl">
                           {item.title}
                         </span>
                         <span className="mt-0.5 block text-[11px] uppercase tracking-[0.2em] text-[#9d9689]">
@@ -132,7 +130,7 @@ export function AboutSection() {
                       aria-hidden="true"
                       className={`text-sm transition-transform duration-300 ${
                         isSelected
-                          ? "translate-x-0 text-[#d4453a]"
+                          ? "translate-x-0 text-[#e05a4f]"
                           : "-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-60"
                       }`}
                     >
@@ -163,35 +161,29 @@ export function AboutSection() {
                 className="pointer-events-none absolute inset-y-0 left-7 w-px bg-[#a6241b]/20 sm:left-9"
               />
 
-              {/* Subtle engraved emblem watermark */}
+              {/* Subtle engraved emblem watermark positioned clear of the bottom CTA */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-6 -right-4 h-40 w-40 text-[#191613]/[0.07]"
+                className="pointer-events-none absolute right-2 top-14 h-36 w-36 text-[#191613]/[0.06] sm:h-40 sm:w-40"
               >
                 <BookArtwork emblem={active.emblem} />
               </div>
 
               <div className="relative z-10 pl-4 sm:pl-5">
-                <div className="flex items-center justify-between border-b border-[#191613]/15 pb-4 text-[10px] uppercase tracking-[0.24em]">
+                <div className="flex items-start justify-between gap-4 border-b border-[#191613]/15 pb-4 text-[10px] uppercase tracking-[0.2em] sm:items-center sm:tracking-[0.24em]">
                   <span className="font-medium text-[#9e231b]">
                     Folio {active.roman} · {active.marginalia}
                   </span>
-                  <span className="text-[#191613]/60">
+                  <span className="shrink-0 whitespace-nowrap text-[#191613]/65">
                     Note {active.number} / 03
                   </span>
                 </div>
 
-                <h3
-                  className="mt-7 text-4xl font-normal leading-[1.02] tracking-tight text-[#191613] sm:text-5xl"
-                  style={{ fontFamily: "'Instrument Serif', serif" }}
-                >
+                <h3 className="mt-7 font-display text-4xl font-normal leading-[1.02] tracking-tight text-[#191613] sm:text-5xl">
                   {active.title}
                 </h3>
 
-                <blockquote
-                  className="mt-6 border-l-2 border-[#9e231b] pl-4 text-xl italic leading-snug text-[#191613]/90 sm:text-2xl"
-                  style={{ fontFamily: "'Instrument Serif', serif" }}
-                >
+                <blockquote className="mt-6 border-l-2 border-[#9e231b] pl-4 font-display text-xl italic leading-snug text-[#191613]/90 sm:text-2xl">
                   &ldquo;{active.quote}&rdquo;
                 </blockquote>
 
@@ -200,12 +192,12 @@ export function AboutSection() {
                 </p>
 
                 <div className="mt-9 flex flex-col items-stretch gap-4 border-t border-[#191613]/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-[#191613]/60">
+                  <span className="text-[11px] uppercase tracking-[0.18em] text-[#191613]/65">
                     Companion: {active.essayTitle}
                   </span>
                   <a
                     href={active.href}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-[3px] border border-[#9e231b] bg-[#9e231b] px-4 py-2.5 text-[11px] uppercase tracking-[0.18em] text-[#f4ece0] transition-colors duration-300 hover:bg-[#7d1a14] sm:w-auto sm:py-2"
+                    className="inline-flex w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[3px] border border-[#9e231b] bg-[#9e231b] px-4 py-2.5 text-[11px] uppercase tracking-[0.18em] text-[#f4ece0] transition-colors duration-300 hover:bg-[#7d1a14] sm:w-auto sm:py-2"
                   >
                     <span>Open essay</span>
                     <span aria-hidden="true">→</span>
