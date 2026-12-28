@@ -59,6 +59,7 @@ export function BookShelfSection() {
   const [stage, setStage] = useState<ShelfStage>("shelf");
   const [expandedFullText, setExpandedFullText] = useState<boolean>(false);
   const [indexOpen, setIndexOpen] = useState<boolean>(false);
+  const [showBackCover, setShowBackCover] = useState<boolean>(false);
 
   const stageRef = useRef<ShelfStage>(stage);
   const timerRef = useRef<number | null>(null);
@@ -259,6 +260,7 @@ export function BookShelfSection() {
     if (stage !== "shelf" || didSwipeRef.current) return;
     clearHoverTimer();
     setExpandedFullText(false);
+    setShowBackCover(false);
     setStage("closing");
     timerRef.current = window.setTimeout(() => {
       setStage("detail");
@@ -270,6 +272,7 @@ export function BookShelfSection() {
       window.clearTimeout(timerRef.current);
     }
     setExpandedFullText(false);
+    setShowBackCover(false);
     setStage("shelf");
     pointerMovedSinceSwitchRef.current = true;
     glideLockUntilRef.current = 0;
@@ -533,41 +536,56 @@ export function BookShelfSection() {
                           style={{
                             rotate: isCenter ? `${essay.tilt}deg` : "0deg",
                           }}
-                          className={`absolute left-1/2 top-1/2 flex h-[295px] w-[195px] -translate-x-1/2 -translate-y-1/2 flex-col justify-between overflow-hidden rounded-[6px] border p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-[transform,opacity,rotate,box-shadow] duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:h-[335px] sm:w-[225px] sm:p-6 ${
+                          className={`absolute left-1/2 top-1/2 flex h-[295px] w-[195px] -translate-x-1/2 -translate-y-1/2 flex-col justify-between overflow-hidden rounded-[6px] border shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-[transform,opacity,rotate,box-shadow] duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:h-[335px] sm:w-[225px] ${
+                            essay.coverImage ? "p-0" : "p-5 sm:p-6"
+                          } ${
                             isCenter
                               ? "pointer-events-auto scale-100 opacity-100 group-hover:scale-[1.03] group-hover:shadow-[0_32px_80px_rgba(0,0,0,0.82)]"
                               : "pointer-events-none scale-[0.3] opacity-0"
                           } ${palette.surface} ${palette.text} ${palette.border}`}
                         >
-                          <span className="book-cover-sheen pointer-events-none absolute inset-0" />
+                          {essay.coverImage ? (
+                            <>
+                              <img
+                                src={essay.coverImage}
+                                alt={`${essay.title} book cover`}
+                                className="h-full w-full object-cover object-center"
+                              />
+                              <span className="book-cover-sheen pointer-events-none absolute inset-0" />
+                            </>
+                          ) : (
+                            <>
+                              <span className="book-cover-sheen pointer-events-none absolute inset-0" />
 
-                          <span className="relative z-10 block text-center">
-                            <span
-                              className={`block whitespace-nowrap text-[8.5px] uppercase tracking-[0.16em] sm:text-[9px] sm:tracking-[0.2em] ${palette.muted}`}
-                            >
-                              Khothengai · {essay.topic}
-                            </span>
-                            <span className="mt-2 block font-display text-2xl font-normal leading-[1.05] tracking-tight sm:text-[26px]">
-                              {essay.title}
-                            </span>
-                          </span>
+                              <span className="relative z-10 block text-center">
+                                <span
+                                  className={`block whitespace-nowrap text-[8.5px] uppercase tracking-[0.16em] sm:text-[9px] sm:tracking-[0.2em] ${palette.muted}`}
+                                >
+                                  Khothengai · {essay.topic}
+                                </span>
+                                <span className="mt-2 block font-display text-2xl font-normal leading-[1.05] tracking-tight sm:text-[26px]">
+                                  {essay.title}
+                                </span>
+                              </span>
 
-                          <span className="relative z-10 mx-auto my-2 block h-24 w-24 opacity-90 transition-transform duration-500 group-hover:scale-105 sm:h-28 sm:w-28">
-                            <BookArtwork emblem={essay.emblem} />
-                          </span>
+                              <span className="relative z-10 mx-auto my-2 block h-24 w-24 opacity-90 transition-transform duration-500 group-hover:scale-105 sm:h-28 sm:w-28">
+                                <BookArtwork emblem={essay.emblem} />
+                              </span>
 
-                          <span className="relative z-10 flex items-center justify-between">
-                            <span
-                              className={`rounded-[2px] border px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] ${palette.badge}`}
-                            >
-                              Essay {essay.issue}
-                            </span>
-                            <span
-                              className={`text-[10px] uppercase tracking-[0.16em] ${palette.muted}`}
-                            >
-                              {essay.minutes} min
-                            </span>
-                          </span>
+                              <span className="relative z-10 flex items-center justify-between">
+                                <span
+                                  className={`rounded-[2px] border px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] ${palette.badge}`}
+                                >
+                                  {essay.label ?? "Essay"} {essay.issue}
+                                </span>
+                                <span
+                                  className={`text-[10px] uppercase tracking-[0.16em] ${palette.muted}`}
+                                >
+                                  {essay.minutes} min
+                                </span>
+                              </span>
+                            </>
+                          )}
                         </span>
                       </>
                     )}
@@ -579,11 +597,19 @@ export function BookShelfSection() {
             {/* Active Book Caption (steady rendering with no key-remount flash) */}
             <div className="mt-4 flex items-center justify-center border-t border-white/10 pt-6">
               <div className="text-center">
-                <h3 className="font-display text-2xl font-normal tracking-tight text-[#ede6d8] transition-opacity duration-300 sm:text-3xl">
+                <h3
+                  className={`font-normal tracking-tight text-[#ede6d8] transition-opacity duration-300 ${
+                    activeEssay.coverImage
+                      ? "font-brand text-2xl font-semibold tracking-[0.04em] sm:text-3xl"
+                      : "font-display text-2xl sm:text-3xl"
+                  }`}
+                >
                   {activeEssay.title}
                 </h3>
                 <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-[#e05a4f]">
-                  {activeEssay.topic} · {activeEssay.minutes} min read
+                  {activeEssay.author
+                    ? `${activeEssay.subtitle} · ${activeEssay.author}`
+                    : `${activeEssay.topic} · ${activeEssay.minutes} min read`}
                 </p>
                 <div className="mt-3 flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-4">
                   <p className="text-xs text-muted-foreground">
@@ -594,7 +620,7 @@ export function BookShelfSection() {
                     onClick={handleOpenDetail}
                     className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-foreground transition-colors hover:border-white/50 hover:bg-white/5"
                   >
-                    <span>Open essay</span>
+                    <span>{activeEssay.label === "Book" ? "Open book" : "Open essay"}</span>
                     <span aria-hidden="true">→</span>
                   </button>
                 </div>
@@ -606,13 +632,21 @@ export function BookShelfSection() {
         {/* STAGE 3: Split Editorial Detail Reveal (#7 -> #8 -> #9) */}
         {stage === "detail" && (
           <div className="mt-10 grid min-h-[440px] items-center gap-10 py-6 md:grid-cols-[1fr_auto_1fr] md:gap-8">
-            <div className="max-w-lg">
+            <div className="max-w-xl">
               <p className="animate-shelf-body-reveal text-[11px] uppercase tracking-[0.24em] text-[#e05a4f]">
-                Issue {activeEssay.issue} · {activeEssay.topic} ·{" "}
-                {activeEssay.minutes} min read
+                {activeEssay.label ?? "Issue"} {activeEssay.issue} ·{" "}
+                {activeEssay.author
+                  ? `${activeEssay.subtitle} · ${activeEssay.author}`
+                  : `${activeEssay.topic} · ${activeEssay.minutes} min read`}
               </p>
 
-              <h3 className="animate-shelf-title-reveal mt-3 text-balance font-display text-5xl font-normal leading-[0.98] tracking-tight text-foreground sm:text-6xl">
+              <h3
+                className={`animate-shelf-title-reveal mt-3 text-balance font-normal leading-[0.98] tracking-tight text-foreground ${
+                  activeEssay.coverImage
+                    ? "font-brand text-5xl font-semibold tracking-[0.02em] sm:text-6xl"
+                    : "font-display text-5xl sm:text-6xl"
+                }`}
+              >
                 {activeEssay.title}
               </h3>
 
@@ -624,15 +658,38 @@ export function BookShelfSection() {
                 </p>
 
                 {expandedFullText && (
-                  <div className="mt-6 space-y-4 border-l border-white/15 pl-5 font-display text-xl leading-relaxed text-foreground/90">
+                  <div className="mt-6 space-y-5 border-l border-white/15 pl-5">
                     {activeEssay.body.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
+                      <p
+                        key={paragraph}
+                        className={
+                          activeEssay.endorsements
+                            ? "text-[14px] leading-[1.75] text-[#dfd8cb]/90 sm:text-[15px]"
+                            : "font-display text-xl leading-relaxed text-foreground/90"
+                        }
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+
+                    {activeEssay.endorsements?.map((item) => (
+                      <figure key={item.author} className="border-t border-white/10 pt-4">
+                        <blockquote className="font-display text-lg italic leading-relaxed text-[#ede5d5]/95 sm:text-xl">
+                          &ldquo;{item.quote}&rdquo;
+                        </blockquote>
+                        <figcaption className="mt-2 text-xs text-[#e05a4f]">
+                          — {item.author},{" "}
+                          <span className="text-muted-foreground">{item.role}</span>
+                        </figcaption>
+                      </figure>
                     ))}
                   </div>
                 )}
 
                 <p className="mt-5 text-xs tracking-wide text-muted-foreground">
-                  Issue {activeEssay.issue} · Khothengai Press
+                  {activeEssay.author
+                    ? `By ${activeEssay.author} · ${activeEssay.subtitle}`
+                    : `Issue ${activeEssay.issue} · Khothengai Press`}
                 </p>
 
                 <div className="mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
@@ -641,7 +698,13 @@ export function BookShelfSection() {
                     onClick={() => setExpandedFullText((open) => !open)}
                     className="inline-flex items-center justify-center rounded-sm border border-[#b82d23] bg-[#a6241b]/15 px-4 py-3 text-center text-[10px] uppercase tracking-[0.16em] text-foreground transition-colors duration-300 hover:bg-[#a6241b] sm:px-5 sm:py-2.5 sm:text-[11px] sm:tracking-[0.2em]"
                   >
-                    {expandedFullText ? "Collapse essay" : "Read essay here"}
+                    {expandedFullText
+                      ? activeEssay.label === "Book"
+                        ? "Hide description"
+                        : "Collapse essay"
+                      : activeEssay.label === "Book"
+                        ? "Read description"
+                        : "Read essay here"}
                   </button>
                   <a
                     href={`#read-${activeEssay.slug}`}
@@ -665,43 +728,95 @@ export function BookShelfSection() {
               </button>
             </div>
 
-            <div className="flex justify-center md:justify-end">
+            <div className="flex flex-col items-center md:items-end">
               {(() => {
                 const palette = THEME_STYLES[activeEssay.theme];
+                const activeImage =
+                  showBackCover && activeEssay.backCoverImage
+                    ? activeEssay.backCoverImage
+                    : activeEssay.coverImage;
                 return (
-                  <div
-                    className={`animate-shelf-cover-reveal relative flex h-[360px] w-[245px] flex-col justify-between overflow-hidden rounded-[6px] border p-7 shadow-[0_32px_80px_rgba(0,0,0,0.7)] sm:h-[420px] sm:w-[285px] ${palette.surface} ${palette.text} ${palette.border}`}
-                  >
-                    <div className="book-cover-sheen pointer-events-none absolute inset-0" />
+                  <>
+                    <div
+                      className={`animate-shelf-cover-reveal relative flex h-[375px] w-[245px] flex-col justify-between overflow-hidden rounded-[6px] border shadow-[0_32px_80px_rgba(0,0,0,0.7)] sm:h-[435px] sm:w-[285px] ${
+                        activeImage ? "p-0" : "p-7"
+                      } ${palette.surface} ${palette.text} ${palette.border}`}
+                    >
+                      {activeImage ? (
+                        <>
+                          <img
+                            src={activeImage}
+                            alt={
+                              showBackCover
+                                ? `${activeEssay.title} back cover`
+                                : `${activeEssay.title} front cover`
+                            }
+                            className="h-full w-full object-cover object-center"
+                          />
+                          <div className="book-cover-sheen pointer-events-none absolute inset-0" />
+                        </>
+                      ) : (
+                        <>
+                          <div className="book-cover-sheen pointer-events-none absolute inset-0" />
 
-                    <div className="relative z-10 text-center">
-                      <p
-                        className={`whitespace-nowrap text-[9.5px] uppercase tracking-[0.2em] sm:text-[10px] sm:tracking-[0.22em] ${palette.muted}`}
-                      >
-                        Khothengai · {activeEssay.topic}
-                      </p>
-                      <h4 className="mt-3 font-display text-3xl font-normal leading-[1.03] tracking-tight sm:text-4xl">
-                        {activeEssay.title}
-                      </h4>
+                          <div className="relative z-10 text-center">
+                            <p
+                              className={`whitespace-nowrap text-[9.5px] uppercase tracking-[0.2em] sm:text-[10px] sm:tracking-[0.22em] ${palette.muted}`}
+                            >
+                              Khothengai · {activeEssay.topic}
+                            </p>
+                            <h4 className="mt-3 font-display text-3xl font-normal leading-[1.03] tracking-tight sm:text-4xl">
+                              {activeEssay.title}
+                            </h4>
+                          </div>
+
+                          <div className="relative z-10 mx-auto my-3 h-32 w-32 opacity-90 sm:h-36 sm:w-36">
+                            <BookArtwork emblem={activeEssay.emblem} />
+                          </div>
+
+                          <div className="relative z-10 flex items-center justify-between">
+                            <span
+                              className={`rounded-[2px] border px-2.5 py-0.5 text-[10px] uppercase tracking-[0.2em] ${palette.badge}`}
+                            >
+                              {activeEssay.label ?? "Essay"} {activeEssay.issue}
+                            </span>
+                            <span
+                              className={`text-[10px] uppercase tracking-[0.18em] ${palette.muted}`}
+                            >
+                              {activeEssay.minutes} min
+                            </span>
+                          </div>
+                        </>
+                      )}
                     </div>
 
-                    <div className="relative z-10 mx-auto my-3 h-32 w-32 opacity-90 sm:h-36 sm:w-36">
-                      <BookArtwork emblem={activeEssay.emblem} />
-                    </div>
-
-                    <div className="relative z-10 flex items-center justify-between">
-                      <span
-                        className={`rounded-[2px] border px-2.5 py-0.5 text-[10px] uppercase tracking-[0.2em] ${palette.badge}`}
-                      >
-                        Essay {activeEssay.issue}
-                      </span>
-                      <span
-                        className={`text-[10px] uppercase tracking-[0.18em] ${palette.muted}`}
-                      >
-                        {activeEssay.minutes} min
-                      </span>
-                    </div>
-                  </div>
+                    {activeEssay.backCoverImage && (
+                      <div className="mt-4 flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setShowBackCover(false)}
+                          className={`rounded-sm border px-3 py-1 text-[10px] uppercase tracking-[0.18em] transition-colors ${
+                            !showBackCover
+                              ? "border-[#e05a4f] bg-[#a6241b]/25 text-foreground"
+                              : "border-white/15 text-muted-foreground hover:border-white/40 hover:text-foreground"
+                          }`}
+                        >
+                          Front Cover
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setShowBackCover(true)}
+                          className={`rounded-sm border px-3 py-1 text-[10px] uppercase tracking-[0.18em] transition-colors ${
+                            showBackCover
+                              ? "border-[#e05a4f] bg-[#a6241b]/25 text-foreground"
+                              : "border-white/15 text-muted-foreground hover:border-white/40 hover:text-foreground"
+                          }`}
+                        >
+                          Back Cover
+                        </button>
+                      </div>
+                    )}
+                  </>
                 );
               })()}
             </div>

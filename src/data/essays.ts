@@ -23,11 +23,50 @@ export interface Essay {
   theme: BookTheme;
   tilt: number;
   emblem: BookEmblem;
+  author?: string;
+  label?: string;
+  coverImage?: string;
+  backCoverImage?: string;
+  endorsements?: { quote: string; author: string; role: string }[];
 }
 
 export const ESSAYS: Essay[] = [
   {
     issue: "01",
+    slug: "khothengai-book",
+    title: "Khothengai",
+    subtitle: "Philosophy and Theology",
+    author: "Jangminlal Mate",
+    label: "Book",
+    topic: "Ideas",
+    minutes: 8,
+    coverImage: "/covers/khothengai-front.jpg",
+    backCoverImage: "/covers/khothengai-back.jpg",
+    summary:
+      "Jangminlal Mate's first book exploring Philosophy, Theology, Ethics, and the dialogue between Science and Religion in Thadou-Kuki.",
+    body: [
+      "Jangminlal Mate hin Master of Arts (Philosophy) chule Master of Philosophy (Philosophy), Pune mun a ana jou in chule Bachelor of Divinity, Allahabad mun a ana jou in ahi. KWS, Pune mun a kum thum chaplain in ana pang in, Discipleship Theological Seminary, K. Salbung a kum-nga sung Theology, Philosophy, Ethics le Apologetics anahil in ahi. India ading a hetthei tah Prof. Job Kozhamthadam (Philosopher of Science) noija Science le Religion Dialogue to kisai in kichuhna ana nei in, mun chom-chom ajong hiche to kitoh a workshop kibol ho’a hatah in ana pang jing in ahi. Hiche lekhabu Khothengai hi a lekha sut masahpen ahi.",
+    ],
+    endorsements: [
+      {
+        quote:
+          "Mihem khat in kho a hetthei a kipat dohna le lungthim kicholdo sah theilou, Hinkho ipi ham? ti thudoh alhangpi hettheina lekhabu KHOTHENGAI kiti Thadou-Kuki pao a amasapen loi khat ahin kithang-at aum lheh jeng’e. Hitobang’a kholgilna neitah a leiset semtil a kipat hetgilna nei masaho a kon hetna tampi hungkila khom a eiho hetna le tahsan thua hetbai lamtah a hung kisundoh lekhabu hin kho hethei adehset a khangthah ho a dinga sana le dangka sang’a manlu jo ahi. Chule houlamkai ho, lhagao le tahsa thudol a hetna kholgil nom hon nitin hinkho a hindan ho hetthemna ding a manchah jing thei lekhabu ahi. Koi hile Hinkho ipi ham? Leiset le asung’a thilhohi ipi jeh a kisem ham? ti ho dohna na lunggil’a nangaitou jing’a ahile hiche lekhabu na sim a kon hetgilna le donbutna na mutei ding ahi.",
+        author: "Gl. David J. Haokip",
+        role: "Ph.D Scholar, National Institute of Advanced Studies, Bangalore",
+      },
+      {
+        quote:
+          "Hiche lekhabu KHOTHENGAI kiti hi hetna le tahsan chekhom dan kiseina phatah ahi in, tulai phat toh kitoh ading a kisun lekha manlu tah chu ahi. Adeh a Thadou-Kuki paova hitobang ahung kisut doh hi pha kasa lheh in, asim jousen tahsan hatbe naleh hatbe na’a anei ding jong katah san in ahi.",
+        author: "Thangboi Gangte",
+        role: "MCS, ADC Churachandpur",
+      },
+    ],
+    theme: "obsidian",
+    tilt: -1.8,
+    emblem: "compass",
+  },
+  {
+    issue: "02",
     slug: "slow-reading",
     title: "The Case for Slow Reading",
     subtitle: "On giving one page more time than it asks for",
@@ -44,7 +83,7 @@ export const ESSAYS: Essay[] = [
     emblem: "lamp",
   },
   {
-    issue: "02",
+    issue: "03",
     slug: "quiet-platform",
     title: "The Quiet Platform",
     subtitle: "Notes from an unhurried margin",
@@ -61,7 +100,7 @@ export const ESSAYS: Essay[] = [
     emblem: "ferry",
   },
   {
-    issue: "03",
+    issue: "04",
     slug: "thinking-badly",
     title: "Notebooks Are for Thinking Badly",
     subtitle: "A rough page is where clarity starts",
@@ -78,7 +117,7 @@ export const ESSAYS: Essay[] = [
     emblem: "notebook",
   },
   {
-    issue: "04",
+    issue: "05",
     slug: "open-question",
     title: "Leaving a Question Open",
     subtitle: "Not every answer is due by Friday",
@@ -95,7 +134,7 @@ export const ESSAYS: Essay[] = [
     emblem: "key",
   },
   {
-    issue: "05",
+    issue: "06",
     slug: "nine-bells",
     title: "Nine Bells for Memory",
     subtitle: "What lingers after a book closes",
@@ -112,7 +151,7 @@ export const ESSAYS: Essay[] = [
     emblem: "bell",
   },
   {
-    issue: "06",
+    issue: "07",
     slug: "glass-staircase",
     title: "The Second Draft",
     subtitle: "On stripping away what sounded smart",
@@ -129,7 +168,7 @@ export const ESSAYS: Essay[] = [
     emblem: "staircase",
   },
   {
-    issue: "07",
+    issue: "08",
     slug: "unhurried-compass",
     title: "The Unhurried Compass",
     subtitle: "Working without an artificial clock",
@@ -146,7 +185,7 @@ export const ESSAYS: Essay[] = [
     emblem: "compass",
   },
   {
-    issue: "08",
+    issue: "09",
     slug: "folded-letter",
     title: "Letters Never Sent",
     subtitle: "Writing for one imagined reader",
@@ -163,7 +202,7 @@ export const ESSAYS: Essay[] = [
     emblem: "letter",
   },
   {
-    issue: "09",
+    issue: "10",
     slug: "last-hour",
     title: "In Praise of Margin",
     subtitle: "Leaving room between thoughts",

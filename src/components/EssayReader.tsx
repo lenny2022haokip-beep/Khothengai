@@ -42,9 +42,18 @@ export function EssayReader({ essay }: EssayReaderProps) {
 
         <div className="animate-fade-rise mt-10">
           <p className="text-[11px] uppercase tracking-[0.22em] text-[#e05a4f]">
-            Issue {essay.issue} · {essay.topic} · {essay.minutes} min read
+            {essay.label ?? "Issue"} {essay.issue} ·{" "}
+            {essay.author
+              ? `${essay.subtitle} · ${essay.author}`
+              : `${essay.topic} · ${essay.minutes} min read`}
           </p>
-          <h1 className="mt-4 text-balance font-display text-5xl font-normal leading-none text-[#ede5d5] md:text-7xl">
+          <h1
+            className={`mt-4 text-balance font-normal leading-none text-[#ede5d5] ${
+              essay.coverImage
+                ? "font-brand text-5xl font-semibold tracking-[0.02em] md:text-7xl"
+                : "font-display text-5xl md:text-7xl"
+            }`}
+          >
             {essay.title}
           </h1>
         </div>
@@ -53,9 +62,60 @@ export function EssayReader({ essay }: EssayReaderProps) {
           {essay.summary}
         </p>
 
-        <div className="animate-fade-rise-delay-2 mt-12 space-y-8 border-t border-[#e3dac9]/15 pt-10 font-display text-2xl font-normal leading-relaxed text-[#ede5d5]/95 md:text-3xl md:leading-relaxed">
+        {essay.coverImage && (
+          <div className="animate-fade-rise-delay mt-10 grid gap-6 sm:grid-cols-2">
+            <figure>
+              <img
+                src={essay.coverImage}
+                alt={`${essay.title} front cover`}
+                className="w-full rounded-[6px] border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+              />
+              <figcaption className="mt-2 text-center text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                Front Cover
+              </figcaption>
+            </figure>
+            {essay.backCoverImage && (
+              <figure>
+                <img
+                  src={essay.backCoverImage}
+                  alt={`${essay.title} back cover`}
+                  className="w-full rounded-[6px] border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+                />
+                <figcaption className="mt-2 text-center text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  Back Cover
+                </figcaption>
+              </figure>
+            )}
+          </div>
+        )}
+
+        <div className="animate-fade-rise-delay-2 mt-12 space-y-8 border-t border-[#e3dac9]/15 pt-10">
           {essay.body.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p
+              key={paragraph}
+              className={
+                essay.endorsements
+                  ? "text-base leading-[1.85] text-[#ede5d5]/90 sm:text-lg"
+                  : "font-display text-2xl font-normal leading-relaxed text-[#ede5d5]/95 md:text-3xl md:leading-relaxed"
+              }
+            >
+              {paragraph}
+            </p>
+          ))}
+
+          {essay.endorsements?.map((item) => (
+            <figure
+              key={item.author}
+              className="border-l-2 border-[#e05a4f] pl-5 pt-1 sm:pl-6"
+            >
+              <blockquote className="font-display text-2xl italic leading-relaxed text-[#ede5d5]/95 sm:text-3xl">
+                &ldquo;{item.quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-3 text-sm text-[#e05a4f]">
+                — {item.author},{" "}
+                <span className="text-muted-foreground">{item.role}</span>
+              </figcaption>
+            </figure>
           ))}
         </div>
 
@@ -64,7 +124,7 @@ export function EssayReader({ essay }: EssayReaderProps) {
           className="group mt-20 block rounded-[4px] border border-[#e3dac9]/25 bg-[#e3dac9] p-8 text-[#191613] shadow-[0_24px_60px_rgba(0,0,0,0.55)] transition-transform duration-500 hover:scale-[1.01]"
         >
           <span className="text-[10px] uppercase tracking-[0.22em] text-[#9e231b]">
-            Read next · Issue {nextEssay.issue}
+            Read next · {nextEssay.label ?? "Issue"} {nextEssay.issue}
           </span>
           <span className="mt-3 flex items-center justify-between gap-4 font-display text-3xl text-[#191613]">
             <span>{nextEssay.title}</span>
