@@ -69,16 +69,16 @@ export function AboutSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Broadsheet Chapter Rule */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e3dac9]/15 pb-5 text-[10px] uppercase tracking-[0.24em] text-[#9d9689] sm:tracking-[0.26em]">
-          <span>Chapter II · Thinkscape</span>
+          <span>Chapter II · Khothengai</span>
           <span className="hidden text-[#e05a4f] sm:inline">Khothengai Press</span>
           <span>Pursuing Wisdom</span>
         </div>
 
-        {/* Full Thinkscape Manifesto */}
+        {/* Full Khothengai Manifesto */}
         <div className="mt-12 border-b border-[#e3dac9]/15 pb-16 md:mt-16 md:pb-20">
           <div className="max-w-3xl">
             <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#e05a4f]">
-              Thinkscape
+              Khothengai
             </p>
             <h2 className="mt-3 text-balance font-display text-4xl font-normal italic leading-[1.08] tracking-tight text-[#ede5d5] sm:text-5xl md:text-6xl">
               Exploring Ideas. Questioning Assumptions. Pursuing Wisdom.
@@ -87,7 +87,7 @@ export function AboutSection() {
 
           <div className="mt-10 grid gap-7 text-[15px] leading-[1.78] text-[#d7d2c8]/90 md:grid-cols-2 md:gap-x-14 md:gap-y-8 md:text-base">
             <p>
-              Thinkscape is an intellectual space dedicated to critical inquiry,
+              Khothengai is an intellectual space dedicated to critical inquiry,
               philosophical reflection and the pursuit of wisdom. It begins with
               the conviction that genuine learning requires a willingness to
               question, examine, and sometimes reconsider what we have come to
@@ -99,7 +99,7 @@ export function AboutSection() {
               beliefs, cultural traditions, established institutions and
               dominant narratives. While these influences contribute to how we
               think and make sense of reality, they should never be beyond
-              critical examination. Thinkscape seeks to create a space where
+              critical examination. Khothengai seeks to create a space where
               ideas can be explored freely, assumptions can be challenged and
               diverse perspectives can engage in meaningful dialogue.
             </p>
@@ -109,7 +109,7 @@ export function AboutSection() {
               knowledge, society, ethics and other areas of human inquiry, this
               platform encourages thoughtful engagement with the questions that
               shape our understanding of ourselves and the world around us.
-              Thinkscape does not claim to possess absolute answers or offer
+              Khothengai does not claim to possess absolute answers or offer
               unquestionable conclusions. Rather, it values intellectual
               openness, critical reasoning, constructive disagreement and the
               humility to recognise the limits of our own understanding.
@@ -119,7 +119,7 @@ export function AboutSection() {
               Ultimately, the pursuit of wisdom is not simply about accumulating
               knowledge; it is also about developing the courage to question,
               the willingness to listen and the capacity to think beyond
-              familiar boundaries. Thinkscape is not a search for the final
+              familiar boundaries. Khothengai is not a search for the final
               word, but an ongoing conversation in the pursuit of wisdom.
             </p>
           </div>

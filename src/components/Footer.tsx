@@ -148,7 +148,7 @@ export function Footer() {
               Shelf
             </a>
             <a href="#about" className="transition-colors hover:text-[#ede5d5]">
-              Thinkscape
+              Khothengai
             </a>
             <a href="#contact" className="transition-colors hover:text-[#ede5d5]">
               Dispatch

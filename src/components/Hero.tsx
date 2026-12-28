@@ -65,7 +65,7 @@ export function Hero() {
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-28 pt-24 text-center sm:px-8 sm:pb-40 sm:pt-32">
         <p className="animate-fade-rise mb-4 text-[11px] font-medium uppercase tracking-[0.32em] text-[#e05a4f] sm:mb-5 sm:text-xs">
-          Thinkscape
+          Khothengai
         </p>
 
         <h1 className="animate-fade-rise max-w-7xl font-display text-[2.65rem] font-normal leading-[0.98] tracking-[-1.6px] sm:text-7xl sm:leading-[0.95] sm:tracking-[-2.46px] md:text-8xl">
