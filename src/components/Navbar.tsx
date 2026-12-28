@@ -94,17 +94,17 @@ export function Navbar({ activeSection = "top" }: NavbarProps) {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="relative mx-auto w-full max-w-7xl px-5 py-4 sm:px-8 sm:py-4">
+      <div className="relative mx-auto w-full max-w-7xl px-4 py-3.5 sm:px-8 sm:py-4">
         <nav
           aria-label="Primary navigation"
-          className="flex flex-row items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]"
+          className="flex flex-row items-center justify-between gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4"
         >
           <a
             href="#top"
-            className="group inline-flex items-center gap-2.5 justify-self-start text-foreground transition-opacity hover:opacity-90"
+            className="group inline-flex shrink-0 items-center gap-1.5 justify-self-start text-foreground transition-opacity hover:opacity-90 sm:gap-2.5"
           >
-            <KhothengaiMark className="h-7 w-7 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-8 sm:w-8" />
-            <span className="font-brand text-[25px] font-semibold leading-none tracking-[0.02em] sm:text-[29px]">
+            <KhothengaiMark className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-8 sm:w-8" />
+            <span className="font-brand text-[20px] font-semibold leading-none tracking-[0.02em] sm:text-[29px]">
               Khothengai
             </span>
           </a>
@@ -130,8 +130,8 @@ export function Navbar({ activeSection = "top" }: NavbarProps) {
             })}
           </ul>
 
-          <div className="hidden items-center gap-4 justify-self-end lg:flex">
-            <div className="flex items-center gap-1" aria-label="Social links">
+          <div className="flex items-center gap-2 justify-self-end lg:gap-4">
+            <div className="flex items-center gap-0.5 sm:gap-1" aria-label="Social links">
               {SOCIAL_LINKS.map((item) => (
                 <a
                   key={item.name}
@@ -140,34 +140,34 @@ export function Navbar({ activeSection = "top" }: NavbarProps) {
                   rel="noopener noreferrer"
                   aria-label={item.name}
                   title={item.name}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#c4bfb4] transition-colors hover:bg-white/10 hover:text-foreground"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#d7d2c8] transition-colors hover:bg-white/10 hover:text-foreground sm:h-8 sm:w-8"
                 >
                   {item.icon}
                 </a>
               ))}
             </div>
 
-            <Button asChild variant="glass" className="bg-[#071624]/35 px-5 py-2 text-sm">
+            <Button asChild variant="glass" className="hidden bg-[#071624]/45 px-5 py-2 text-sm lg:inline-flex">
               <a href="#essays">Begin Journey</a>
             </Button>
-          </div>
 
-          <button
-            type="button"
-            className="liquid-glass inline-flex items-center justify-center rounded-full bg-[#071624]/45 px-4 py-1.5 text-xs font-medium tracking-wide text-foreground lg:hidden"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? "Close" : "Menu"}
-          </button>
+            <button
+              type="button"
+              className="liquid-glass inline-flex shrink-0 items-center justify-center rounded-full bg-[#071624]/60 px-3 py-1.5 text-[11px] font-medium tracking-wide text-foreground sm:px-4 sm:text-xs lg:hidden"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? "Close" : "Menu"}
+            </button>
+          </div>
         </nav>
 
         {menuOpen && (
-          <div className="absolute inset-x-5 top-full z-40 mt-2 sm:inset-x-8 lg:hidden">
+          <div className="absolute inset-x-4 top-full z-40 mt-2 sm:inset-x-8 lg:hidden">
             <div
               id="mobile-nav-drawer"
-              className="liquid-glass rounded-3xl bg-[#0b1620]/95 p-6 text-sm shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl"
+              className="rounded-2xl border border-white/15 bg-[#07121c] p-6 text-sm shadow-[0_24px_60px_rgba(0,0,0,0.8)]"
             >
               <ul className="space-y-4">
                 {NAV_LINKS.map((link) => {
@@ -191,26 +191,10 @@ export function Navbar({ activeSection = "top" }: NavbarProps) {
                 })}
               </ul>
 
-              <div className="mt-5 flex items-center justify-center gap-3 border-t border-white/10 pt-5" aria-label="Social links">
-                {SOCIAL_LINKS.map((item) => (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={item.name}
-                    title={item.name}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#d7d2c8] transition-colors hover:border-white/35 hover:text-foreground"
-                  >
-                    {item.icon}
-                  </a>
-                ))}
-              </div>
-
               <Button
                 asChild
                 variant="glass"
-                className="mt-5 flex w-full justify-center py-2.5 text-sm"
+                className="mt-6 flex w-full justify-center bg-[#0b1f30] py-2.5 text-sm"
               >
                 <a href="#essays" onClick={() => setMenuOpen(false)}>
                   Begin Journey
