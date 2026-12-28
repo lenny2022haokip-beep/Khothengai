@@ -63,7 +63,7 @@ export function Hero() {
 
       <Navbar activeSection="top" />
 
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-32 pt-10 text-center sm:px-8 sm:pb-40 sm:pt-24">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-28 pt-24 text-center sm:px-8 sm:pb-40 sm:pt-32">
         <h1 className="animate-fade-rise max-w-7xl font-display text-[2.65rem] font-normal leading-[0.98] tracking-[-1.6px] sm:text-7xl sm:leading-[0.95] sm:tracking-[-2.46px] md:text-8xl">
           Where <span className="text-[#c8c3b8]">ideas</span> rise{" "}
           <span className="text-[#c8c3b8]">through the silence.</span>

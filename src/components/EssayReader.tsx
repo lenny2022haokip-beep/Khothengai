@@ -27,11 +27,11 @@ export function EssayReader({ essay }: EssayReaderProps) {
     <div className="bg-[#0b1620] text-[#ede5d5]">
       <div
         aria-hidden="true"
-        className="fixed inset-x-0 top-0 z-30 h-0.5 origin-left bg-[#d4453a]"
+        className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[#d4453a]"
         style={{ transform: `scaleX(${progress})` }}
       />
       <Navbar activeSection="essays" />
-      <article key={essay.slug} className="mx-auto max-w-2xl px-6 py-16 md:py-24">
+      <article key={essay.slug} className="mx-auto max-w-2xl px-6 pb-16 pt-28 md:pb-24 md:pt-36">
         <a
           href="#essays"
           className="inline-flex items-center gap-2 rounded-[2px] border border-[#e3dac9]/20 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.2em] text-[#9d9689] transition-colors hover:border-[#e3dac9]/45 hover:text-[#ede5d5]"
