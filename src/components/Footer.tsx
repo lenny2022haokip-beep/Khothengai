@@ -148,7 +148,7 @@ export function Footer() {
               Shelf
             </a>
             <a href="#about" className="transition-colors hover:text-[#ede5d5]">
-              Practice
+              Thinkscape
             </a>
             <a href="#contact" className="transition-colors hover:text-[#ede5d5]">
               Dispatch
@@ -156,7 +156,7 @@ export function Footer() {
           </nav>
 
           <span className="text-[11px] tracking-wide text-[#9d9689]/80">
-            Essays for unhurried minds.
+            Exploring Ideas. Questioning Assumptions. Pursuing Wisdom.
           </span>
         </div>
       </div>

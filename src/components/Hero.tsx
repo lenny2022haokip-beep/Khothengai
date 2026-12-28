@@ -64,15 +64,22 @@ export function Hero() {
       <Navbar activeSection="top" />
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-28 pt-24 text-center sm:px-8 sm:pb-40 sm:pt-32">
+        <p className="animate-fade-rise mb-4 text-[11px] font-medium uppercase tracking-[0.32em] text-[#e05a4f] sm:mb-5 sm:text-xs">
+          Thinkscape
+        </p>
+
         <h1 className="animate-fade-rise max-w-7xl font-display text-[2.65rem] font-normal leading-[0.98] tracking-[-1.6px] sm:text-7xl sm:leading-[0.95] sm:tracking-[-2.46px] md:text-8xl">
           Where <span className="text-[#c8c3b8]">ideas</span> rise{" "}
           <span className="text-[#c8c3b8]">through the silence.</span>
         </h1>
 
-        <p className="animate-fade-rise-delay mt-5 max-w-md text-[15px] leading-relaxed text-[#d7d2c8] sm:mt-8 sm:max-w-2xl sm:text-lg">
-          We&apos;re writing for deep thinkers, bold creators, and quiet
-          rebels. Amid the chaos, this is a space for sharp focus and inspired
-          work.
+        <p className="animate-fade-rise-delay mt-5 max-w-lg font-display text-lg italic tracking-wide text-[#e3dac9] sm:mt-7 sm:max-w-2xl sm:text-2xl">
+          Exploring Ideas. Questioning Assumptions. Pursuing Wisdom.
+        </p>
+
+        <p className="animate-fade-rise-delay mt-3 max-w-md text-[14px] leading-relaxed text-[#d7d2c8]/90 sm:mt-4 sm:max-w-xl sm:text-base">
+          An intellectual space dedicated to critical inquiry, philosophical
+          reflection, and meaningful dialogue.
         </p>
 
         <Button
